@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naoufal EL HABA — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #1e1e1e;
+    --accent: #00ff88;
+    --accent2: #0088ff;
+    --text: #e8e8e8;
+    --muted: #555;
+    --tag-bg: #161616;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* GRID BACKGROUND */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 100px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .hero-label::before {
+    content: '>';
+    margin-right: 8px;
+    color: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(48px, 8vw, 88px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.4s;
+  }
+
+  h1 .accent { color: var(--accent); }
+  h1 .dim { color: var(--muted); }
+
+  .hero-desc {
+    max-width: 520px;
+    color: #888;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.6s;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.8s;
+  }
+
+  .btn {
+    padding: 12px 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: pointer;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-weight: bold;
+  }
+
+  .btn-primary:hover {
+    background: #00cc6a;
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 80px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1s;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* SECTION HEADERS */
+  .section-wrap {
+    padding: 100px 0;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 56px;
+  }
+
+  .section-num {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* EXPERIENCE */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 40px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+  }
+
+  .exp-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .exp-date {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    padding-top: 4px;
+  }
+
+  .exp-company {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .exp-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .exp-desc {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .tag {
+    padding: 4px 12px;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .tag.accent { border-color: rgba(0,255,136,0.3); color: var(--accent); }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s, background 0.3s;
+  }
+
+  .project-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .project-card:hover {
+    border-color: rgba(0,255,136,0.3);
+    background: #141414;
+  }
+
+  .project-card:hover .project-arrow { transform: translate(3px, -3px); }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .project-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(0,255,136,0.08);
+    border: 1px solid rgba(0,255,136,0.15);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .project-arrow {
+    color: var(--muted);
+    font-size: 18px;
+    transition: transform 0.2s;
+  }
+
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .project-desc {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .skill-group {
+    background: var(--bg);
+    padding: 28px 32px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s ease;
+  }
+
+  .skill-group.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .skill-group-title {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .contact-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px 28px;
+    border-radius: 2px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.2s;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.2s, background 0.2s;
+  }
+
+  .contact-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .contact-item:hover {
+    border-color: rgba(0,255,136,0.3);
+    background: #141414;
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(0,255,136,0.08);
+    border: 1px solid rgba(0,255,136,0.15);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .contact-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  footer span { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* CURSOR DOT */
+  .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: var(--accent);
+    margin-left: 4px;
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    #hero { padding-left: 24px; padding-right: 24px; }
+    section { padding: 0 24px; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">NEH_</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <p class="hero-label">Disponible pour alternance ING3 — 2026</p>
+  <h1>
+    Naoufal<br>
+    <span class="accent">EL HABA</span><span class="cursor"></span>
+  </h1>
+  <p class="hero-desc">
+    Étudiant ingénieur ECE Paris, passionné d'IA et de Data. 
+    Je conçois et déploie des solutions IA concrètes — agents conversationnels, 
+    pipelines d'automatisation, modélisation de données — pour des clients réels.
+  </p>
+  <div class="hero-cta">
+    <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+    <a href="mailto:naoufal.elhaba@gmail.com" class="btn btn-outline">Me contacter</a>
+    <a href="https://github.com/naoufal-elhaba" target="_blank" class="btn btn-outline">GitHub ↗</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Clients PME</div>
+    </div>
+    <div>
+      <div class="stat-num">2</div>
+      <div class="stat-label">Projets techniques</div>
+    </div>
+    <div>
+      <div class="stat-num">ECE</div>
+      <div class="stat-label">Paris — ING3</div>
+    </div>
+    <div>
+      <div class="stat-num">36 mois</div>
+      <div class="stat-label">Alternance recherchée</div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Expérience</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Sept. 2025 — Présent</div>
+      <div>
+        <div class="exp-company">Micro-entreprise · Télétravail</div>
+        <div class="exp-title">Développeur IA Freelance</div>
+        <div class="exp-desc">
+          Conception et déploiement de pipelines d'automatisation pour des clients PME. 
+          Développement d'agents IA conversationnels en Python. 
+          Pilotage de l'intégralité du cycle projet : cadrage, développement, livraison et suivi post-déploiement.
+        </div>
+        <div class="exp-tags">
+          <span class="tag accent">Python</span>
+          <span class="tag accent">OpenAI API</span>
+          <span class="tag accent">n8n</span>
+          <span class="tag accent">Vapi</span>
+          <span class="tag">API REST</span>
+          <span class="tag">Freelance</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Janv. 2026 — Fév. 2026</div>
+      <div>
+        <div class="exp-company">Stellantis · Poissy, France</div>
+        <div class="exp-title">Stagiaire Opérateur de Production</div>
+        <div class="exp-desc">
+          Contrôle qualité sur ligne d'assemblage HC1 (habillage caisse) — Opel Mokka & DS3 Crossback. 
+          Respect des cadences de production et des standards qualité/sécurité en environnement industriel exigeant.
+        </div>
+        <div class="exp-tags">
+          <span class="tag">Contrôle qualité</span>
+          <span class="tag">Ligne HC1</span>
+          <span class="tag">Industrie automobile</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">2024 — 2025</div>
+      <div>
+        <div class="exp-company">Cultura · Picnic · Ila Pizza · Île-de-France</div>
+        <div class="exp-title">Jobs Étudiants — Logistique & Service</div>
+        <div class="exp-desc">
+          Autofinancement intégral de la scolarité préparatoire en cumulant emplois et études. 
+          Développement d'une forte capacité de travail et de gestion des priorités.
+        </div>
+        <div class="exp-tags">
+          <span class="tag">Logistique</span>
+          <span class="tag">Autonomie</span>
+          <span class="tag">Organisation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Projets Techniques</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🗄️</div>
+          <span class="project-arrow">↗</span>
+        </div>
+        <div class="project-name">Base de Données E-commerce</div>
+        <div class="project-desc">
+          Conception d'une architecture relationnelle normalisée (3NF) via MCD/MLD. 
+          Implémentation MySQL avec contraintes d'intégrité complètes. 
+          Requêtes avancées : Window Functions, CTE, analyse de cohorte client.
+        </div>
+        <div class="exp-tags">
+          <span class="tag accent">MySQL</span>
+          <span class="tag accent">MCD/MLD</span>
+          <span class="tag">SQL avancé</span>
+          <span class="tag">3NF</span>
+          <span class="tag">Window Functions</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🗺️</div>
+          <span class="project-arrow">↗</span>
+        </div>
+        <div class="project-name">Optimisation Collecte de Déchets</div>
+        <div class="project-desc">
+          Résolution du problème du Voyageur de Commerce sur multigraphes complexes. 
+          Implémentation des algorithmes Dijkstra et MST avec structures de données optimisées. 
+          Approche combinant heuristiques et optimisation exacte.
+        </div>
+        <div class="exp-tags">
+          <span class="tag accent">Java</span>
+          <span class="tag accent">Dijkstra</span>
+          <span class="tag">MST</span>
+          <span class="tag">Algorithmique</span>
+          <span class="tag">Graphes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETENCES -->
+<section id="competences">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Compétences</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Langages</div>
+        <div class="skill-list">
+          <span class="tag accent">Python</span>
+          <span class="tag accent">SQL</span>
+          <span class="tag">Java</span>
+          <span class="tag">C/C++</span>
+          <span class="tag">HTML</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">IA & Automatisation</div>
+        <div class="skill-list">
+          <span class="tag accent">OpenAI API</span>
+          <span class="tag accent">n8n</span>
+          <span class="tag accent">Vapi</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">API REST</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Data Engineering & BDD</div>
+        <div class="skill-list">
+          <span class="tag accent">MySQL</span>
+          <span class="tag">MCD/MLD</span>
+          <span class="tag">Normalisation 3NF</span>
+          <span class="tag">Requêtes avancées</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Outils & Systèmes</div>
+        <div class="skill-list">
+          <span class="tag accent">Git</span>
+          <span class="tag accent">GitHub</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Linux</span>
+          <span class="tag">Arduino</span>
+          <span class="tag">FPGA</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px;">
+      <div class="section-header" style="margin-bottom: 24px;">
+        <span class="section-num" style="font-size:10px;">CERTIFICATIONS</span>
+        <div class="section-line"></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; background:var(--surface); border:1px solid var(--border); border-radius:2px;">
+          <div>
+            <span style="font-family:'Syne',sans-serif; font-size:13px; font-weight:600;">IA Générative</span>
+            <span style="color:var(--muted); font-size:11px; margin-left:12px;">Microsoft OpenCertif</span>
+          </div>
+          <span style="font-size:11px; color:var(--accent);">Juil. 2025</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; background:var(--surface); border:1px solid var(--border); border-radius:2px;">
+          <div>
+            <span style="font-family:'Syne',sans-serif; font-size:13px; font-weight:600;">IA & GenAI – Prompt Engineering Niv.1</span>
+            <span style="color:var(--muted); font-size:11px; margin-left:12px;">DataScientest</span>
+          </div>
+          <span style="font-size:11px; color:var(--accent);">Déc. 2025</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; background:var(--surface); border:1px solid var(--border); border-radius:2px;">
+          <div>
+            <span style="font-family:'Syne',sans-serif; font-size:13px; font-weight:600;">Python Fundamentals for Data Science</span>
+            <span style="color:var(--muted); font-size:11px; margin-left:12px;">DataScientest</span>
+          </div>
+          <span style="font-size:11px; color:var(--accent);">Juin 2025</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Contact</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="contact-grid">
+      <a href="mailto:naoufal.elhaba@gmail.com" class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">naoufal.elhaba@gmail.com</div>
+        </div>
+      </a>
+      <a href="tel:+33651405061" class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-label">Téléphone</div>
+          <div class="contact-value">+33 6 51 40 50 61</div>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/naoufal-el-haba" target="_blank" class="contact-item">
+        <div class="contact-icon">in</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">naoufal-el-haba</div>
+        </div>
+      </a>
+      <a href="https://github.com/naoufal-elhaba" target="_blank" class="contact-item">
+        <div class="contact-icon">⌥</div>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value">naoufal-elhaba</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Naoufal EL HABA — <span>2026</span> · ECE Paris · Recherche alternance ING3</p>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, entry.target.dataset.delay || 0);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.exp-item, .project-card, .skill-group, .contact-item').forEach((el, i) => {
+    el.dataset.delay = (i % 4) * 100;
+    observer.observe(el);
+  });
+
+  // Smooth active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 200) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
